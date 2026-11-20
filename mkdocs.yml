@@ -1,0 +1,19 @@
+site_name: TradingAgents
+site_description: TechDocs for the TradingAgents repository
+nav:
+  - Overview: index.md
+  - Architecture: architecture.md
+  - Installation and Setup: setup.md
+  - Usage: usage.md
+  - Configuration: configuration.md
+  - Operations: operations.md
+  - Testing: testing.md
+  - Repository Layout: repository-layout.md
+theme:
+  name: material
+markdown_extensions:
+  - admonition
+  - toc:
+      permalink: true
+plugins:
+  - techdocs-core
