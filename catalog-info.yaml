@@ -1,0 +1,17 @@
+apiVersion: backstage.io/v1alpha1
+kind: Component
+metadata:
+  name: tradingagents
+  title: TradingAgents
+  description: Multi-agent LLM financial trading analysis framework with CLI and Python package interfaces.
+  annotations:
+    backstage.io/techdocs-ref: dir:.
+  tags:
+    - python
+    - llm
+    - trading
+    - langgraph
+spec:
+  type: service
+  lifecycle: experimental
+  owner: group:default/platform-team
