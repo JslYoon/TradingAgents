@@ -1,0 +1,19 @@
+site_name: TradingAgents
+site_description: Maintainer and developer guide for the TradingAgents framework
+repo_url: https://github.com/JslYoon/TradingAgents
+edit_uri: edit/main/
+docs_dir: docs
+nav:
+  - Overview: index.md
+  - Architecture: architecture.md
+  - Module layout: module-layout.md
+  - Development: development.md
+  - API reference: api-reference.md
+  - Operational notes: operations.md
+plugins:
+  - techdocs-core
+markdown_extensions:
+  - admonition
+  - tables
+  - toc:
+      permalink: true

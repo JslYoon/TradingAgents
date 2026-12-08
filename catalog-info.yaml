@@ -1,0 +1,25 @@
+apiVersion: backstage.io/v1alpha1
+kind: Component
+metadata:
+  name: tradingagents
+  title: TradingAgents
+  description: Multi-agent LLM financial trading framework with a CLI and Python API.
+  annotations:
+    github.com/project-slug: JslYoon/TradingAgents
+    backstage.io/techdocs-ref: dir:.
+  tags:
+    - python
+    - llm
+    - langgraph
+    - finance
+    - trading
+    - cli
+  links:
+    - url: https://github.com/JslYoon/TradingAgents
+      title: Repository
+    - url: https://arxiv.org/abs/2412.20138
+      title: Technical paper
+spec:
+  type: library
+  lifecycle: experimental
+  owner: group:default/platform-team
