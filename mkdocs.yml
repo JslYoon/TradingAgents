@@ -10,6 +10,7 @@ nav:
   - Development: development.md
   - API reference: api-reference.md
   - Operational notes: operations.md
+  - Software template: software-template.md
 plugins:
   - techdocs-core
 markdown_extensions:

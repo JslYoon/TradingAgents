@@ -4,12 +4,13 @@ TradingAgents is a Python framework for running a multi-agent trading workflow o
 
 ## What this repository contains
 
-The codebase combines four major concerns:
+The codebase combines five major concerns:
 
 1. **Interactive execution** via the Typer-based CLI in `cli/`.
 2. **Graph orchestration** via LangGraph components under `tradingagents/graph/`.
 3. **Agent logic and tool wrappers** under `tradingagents/agents/`.
 4. **Market and model integrations** under `tradingagents/dataflows/` and `tradingagents/llm_clients/`.
+5. **Software-template scaffolding** for TradingAgents-based workspaces under `scaffolder/tradingagents-workspace/`.
 
 ## Runtime flow at a glance
 
@@ -34,6 +35,7 @@ Use the sections in this site for:
 - **Development**: local setup, test commands, and common workflows.
 - **API reference**: CLI and Python entrypoints.
 - **Operational notes**: configuration, persistence, checkpoints, and caveats.
+- **Software template**: how the bundled RHDH/Backstage software template is structured and registered.
 
 ## Important repository facts
 
@@ -41,6 +43,7 @@ Use the sections in this site for:
 - The CLI entrypoint is exposed as `tradingagents` via `pyproject.toml`.
 - Default runtime state is stored under `~/.tradingagents/` unless overridden.
 - The framework supports multiple LLM and data providers, selected in configuration rather than hard-coded in business logic.
+- The root `catalog-info.yaml` defines both the repository `Component` and the `tradingagents-workspace` software template.
 
 ## Related resources
 
