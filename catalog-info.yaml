@@ -23,3 +23,116 @@ spec:
   type: library
   lifecycle: experimental
   owner: group:default/platform-team
+---
+apiVersion: scaffolder.backstage.io/v1beta3
+kind: Template
+metadata:
+  name: tradingagents-workspace
+  title: TradingAgents research workspace
+  description: Scaffold a Python workspace that uses TradingAgents for agentic trading research, catalog registration, and TechDocs.
+  tags:
+    - python
+    - finance
+    - trading
+    - llm
+    - langgraph
+spec:
+  owner: group:default/platform-team
+  type: service
+  parameters:
+    - title: Workspace details
+      required:
+        - name
+        - packageName
+        - owner
+        - repoUrl
+      properties:
+        name:
+          title: Name
+          type: string
+          description: Unique repository and service name.
+          pattern: '^[a-z0-9-]+$'
+        packageName:
+          title: Python package name
+          type: string
+          description: Python import package for the generated workspace.
+          pattern: '^[a-z_][a-z0-9_]*$'
+        description:
+          title: Description
+          type: string
+          description: Short description for the README and software catalog.
+          default: TradingAgents-powered research workspace.
+        owner:
+          title: Owner
+          type: string
+          description: Catalog owner reference, usually a group like group:default/platform-team.
+          default: group:default/platform-team
+        repoUrl:
+          title: Repository location
+          type: string
+          ui:field: RepoUrlPicker
+          ui:options:
+            allowedHosts:
+              - github.com
+        defaultTicker:
+          title: Default ticker
+          type: string
+          description: Example instrument used in the sample runner.
+          default: SPY
+        llmProvider:
+          title: Default LLM provider
+          type: string
+          default: openai
+          enum:
+            - openai
+            - anthropic
+            - google
+            - openai_compatible
+            - ollama
+    - title: Runtime notes
+      properties:
+        maxDebateRounds:
+          title: Maximum debate rounds
+          type: integer
+          default: 2
+          minimum: 1
+          maximum: 10
+        outputLanguage:
+          title: Output language
+          type: string
+          default: English
+  steps:
+    - id: fetch-base
+      name: Fetch TradingAgents workspace skeleton
+      action: fetch:template
+      input:
+        url: ./scaffolder/tradingagents-workspace/skeleton
+        values:
+          name: ${{ parameters.name }}
+          packageName: ${{ parameters.packageName }}
+          description: ${{ parameters.description }}
+          owner: ${{ parameters.owner }}
+          defaultTicker: ${{ parameters.defaultTicker }}
+          llmProvider: ${{ parameters.llmProvider }}
+          maxDebateRounds: ${{ parameters.maxDebateRounds }}
+          outputLanguage: ${{ parameters.outputLanguage }}
+    - id: publish
+      name: Publish repository
+      action: publish:github
+      input:
+        repoUrl: ${{ parameters.repoUrl }}
+        description: ${{ parameters.description }}
+        defaultBranch: main
+    - id: register
+      name: Register component in catalog
+      action: catalog:register
+      input:
+        repoContentsUrl: ${{ steps['publish'].output.repoContentsUrl }}
+        catalogInfoPath: /catalog-info.yaml
+  output:
+    links:
+      - title: Repository
+        url: ${{ steps['publish'].output.remoteUrl }}
+      - title: Open in catalog
+        icon: catalog
+        entityRef: ${{ steps['register'].output.entityRef }}
